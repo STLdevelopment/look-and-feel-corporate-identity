@@ -138,13 +138,13 @@ header {
                     display: none;
                 }
             }
+        }
 
-            &.menu-icon {
+        .menu-icon {
                 @media (width > 81.25rem) {
                     display: none;
                 }
             }
-        }
 
         .button {
             background-color: var(--color-primary);
@@ -152,6 +152,10 @@ header {
             padding: 16px 22px;
             position: relative;
             overflow: hidden;
+
+            @media (width < 81.25rem) {
+                display: none;
+            }
 
             span {
                 z-index: 5;
@@ -175,6 +179,26 @@ header {
                 transform: translateY(0%);
                 transition: var(--transition);
             }
+        }
+    }
+
+    .off-canvas-menu {
+        display: block;
+        position: absolute;
+        right: 0;
+        top: 0;
+        transform: translateX(100%);
+        transition: .3s ease-out;
+        max-width: calc(100vw - 50px);
+        width: 100%;
+        background-color: white;
+
+        @media (width > 81.25rem) {
+            display: none;
+        }
+
+        &.active {
+            transform: translateX(0);
         }
     }
 }
